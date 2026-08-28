@@ -1,11 +1,8 @@
-# Hermes config for the cloud gateway container.
-# Values that are secret or per-deploy are read from ENV at runtime.
-# This file is committed WITHOUT secrets.
-
-model:
-  default: hy3-free
-  provider: opencode-free
-  base_url: https://opencode.ai/zen/v1
+# Minimal Hermes config for the cloud gateway.
+# All secrets + model settings come from ENV vars at runtime:
+#   HERMES_MODEL, HERMES_PROVIDER, HERMES_BASE_URL
+#   TELEGRAM_BOT_TOKEN, TELEGRAM_ALLOWED_USERS
+# Hermes picks up model.* from these automatically when set.
 
 runtime:
   nofile_soft_limit: 65536
@@ -16,7 +13,3 @@ terminal:
 compression:
   enabled: true
   progress_notices: false
-
-# Telegram is configured via ENV:
-#   TELEGRAM_BOT_TOKEN, TELEGRAM_ALLOWED_USERS
-# Hermes gateway reads these automatically.
