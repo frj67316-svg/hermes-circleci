@@ -1,1 +1,3 @@
-This commit triggers the CircleCI pipeline build.
+# Hermes on-demand Telegram gateway (CircleCI + Docker)
+
+First pipeline trigger after project setup.
