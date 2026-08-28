@@ -24,14 +24,17 @@ jobs:
       - run:
           name: Log in to GitHub Container Registry
           command: |
+            GHCR_USER="${GHCR_USER:-$CIRCLE_PROJECT_USERNAME}"
             echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
       - run:
           name: Build Docker image
           command: |
+            GHCR_USER="${GHCR_USER:-$CIRCLE_PROJECT_USERNAME}"
             docker build -t ghcr.io/$GHCR_USER/hermes-gateway:latest .
       - run:
           name: Push image to GHCR
           command: |
+            GHCR_USER="${GHCR_USER:-$CIRCLE_PROJECT_USERNAME}"
             docker push ghcr.io/$GHCR_USER/hermes-gateway:latest
       - store_artifacts:
           path: Dockerfile
