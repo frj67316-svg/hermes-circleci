@@ -9,11 +9,6 @@
 
 version: 2.1
 
-parameters:
-  MSG:
-    type: string
-    default: ""
-
 jobs:
   build-and-push:
     docker:
@@ -44,16 +39,10 @@ jobs:
     resource_class: small
     parallelism: 1
     environment:
-      HERMES_MSG: << pipeline.parameters.MSG >>
+      HERMES_MSG: ""
     steps:
       - run:
-          name: Log in to GHCR (image is private)
-          command: |
-            echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
-      - run:
           name: Start Hermes gateway (Telegram)
-          # Hermes gateway reads TELEGRAM_BOT_TOKEN + TELEGRAM_ALLOWED_USERS from env.
-          # HERMES_MSG (from the relay bot) becomes the first prompt; then it long-polls.
           command: |
             echo "Starting Hermes gateway..."
             hermes gateway run --replace
