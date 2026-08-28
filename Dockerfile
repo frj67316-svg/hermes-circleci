@@ -22,8 +22,12 @@ RUN cd /opt/hermes/src && pip install -e .
 ENV PATH="/opt/hermes/src/bin:$PATH"
 
 # Config + env are injected at runtime via CircleCI env vars (never baked in).
-# Defaults: model hy3-free via opencode-free (keyless free tier) — overridable.
+# Secrets never appear in this image.
 RUN mkdir -p /root/.hermes
 
-# The gateway long-polls Telegram. Keep the process in the foreground.
-CMD ["hermes", "gateway", "run", "--replace"]
+# Entrypoint: if HERMES_MSG is set (passed from the relay bot via pipeline param),
+# send it as the first message to Hermes; otherwise just run the gateway.
+COPY entrypoint.sh /opt/hermes/entrypoint.sh
+RUN chmod +x /opt/hermes/entrypoint.sh
+
+CMD ["/opt/hermes/entrypoint.sh"]

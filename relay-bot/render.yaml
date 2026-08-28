@@ -1,0 +1,11 @@
+# Render web service config for the Telegram->CircleCI relay bot.
+# Deploy as a Web Service (not Cronjob/Background) so it can receive Telegram webhooks.
+#
+# On Render set these Environment Variables (DO NOT put tokens in this file):
+#   TELEGRAM_BOT_TOKEN        = <bot token>
+#   TELEGRAM_ALLOWED_USERS    = 5946422863
+#   CCI_TOKEN                 = <CircleCI personal API token>
+#   CCI_PROJECT_SLUG          = circleci/KTqUMxSGh7zCdKJnfSYVU3/LkUCKqosqbugxaiXgZ4Kjr
+#   PUBLIC_URL                = https://<your-app>.onrender.com
+#
+# Set the webhook after first deploy (the bot auto-sets it on boot if PUBLIC_URL is set).

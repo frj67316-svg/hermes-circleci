@@ -1,16 +1,18 @@
 # Hermes on CircleCI (on-demand, triggered by Telegram)
 #
 # Flow:
-#   Telegram message -> small bot on Render -> CircleCI API trigger
+#   Telegram message -> relay bot on Render -> CircleCI API trigger (MSG param)
 #   -> CircleCI builds Docker image (Hermes from GitHub) -> runs gateway job
 #   -> Hermes talks to Telegram -> finishes work -> job ends (container dies)
 #
-# Secrets are NEVER committed. They live in:
-#   - CircleCI Project Environment Variables
-#   - Render Environment Variables
-#   - A mounted config (see config.yaml / .env in this repo, values filled at deploy)
+# Secrets are NEVER committed. They live in CircleCI + Render env vars only.
 
 version: 2.1
+
+parameters:
+  MSG:
+    type: string
+    default: ""
 
 jobs:
   build-and-push:
@@ -41,11 +43,13 @@ jobs:
       - image: ghcr.io/$GHCR_USER/hermes-gateway:latest
     resource_class: small
     parallelism: 1
+    environment:
+      HERMES_MSG: << pipeline.parameters.MSG >>
     steps:
       - run:
           name: Start Hermes gateway (Telegram)
           # Hermes gateway reads TELEGRAM_BOT_TOKEN + TELEGRAM_ALLOWED_USERS from env.
-          # The container runs until the job is cancelled or the work window ends.
+          # HERMES_MSG (from the relay bot) becomes the first prompt; then it long-polls.
           command: |
             echo "Starting Hermes gateway..."
             hermes gateway run --replace

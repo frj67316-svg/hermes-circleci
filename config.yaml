@@ -1,8 +1,17 @@
-# Minimal Hermes config for the cloud gateway.
-# All secrets + model settings come from ENV vars at runtime:
-#   HERMES_MODEL, HERMES_PROVIDER, HERMES_BASE_URL
-#   TELEGRAM_BOT_TOKEN, TELEGRAM_ALLOWED_USERS
-# Hermes picks up model.* from these automatically when set.
+# Hermes config for the cloud gateway (CircleCI container).
+# Secrets + model come from ENV (set in CircleCI project env vars), never in this file.
+#
+# Required env vars:
+#   HERMES_MODEL            e.g. hy3-free
+#   HERMES_PROVIDER         e.g. opencode-free
+#   HERMES_BASE_URL         e.g. https://opencode.ai/zen/v1
+#   TELEGRAM_BOT_TOKEN
+#   TELEGRAM_ALLOWED_USERS
+
+model:
+  default: ${HERMES_MODEL:-hy3-free}
+  provider: ${HERMES_PROVIDER:-opencode-free}
+  base_url: ${HERMES_BASE_URL:-https://opencode.ai/zen/v1}
 
 runtime:
   nofile_soft_limit: 65536
