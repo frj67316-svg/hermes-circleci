@@ -35,17 +35,23 @@ jobs:
 
   run-gateway:
     docker:
-      - image: ghcr.io/$GHCR_USER/hermes-gateway:latest
+      - image: cimg/base:2024.01
     resource_class: small
     parallelism: 1
     environment:
       HERMES_MSG: ""
     steps:
+      - setup_remote_docker:
+          docker_layer_caching: true
       - run:
-          name: Start Hermes gateway (Telegram)
+          name: Log in to GHCR and run Hermes gateway
           command: |
+            echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+            docker pull ghcr.io/$GHCR_USER/hermes-gateway:latest
             echo "Starting Hermes gateway..."
-            hermes gateway run --replace
+            docker run --rm -e TELEGRAM_BOT_TOKEN -e TELEGRAM_ALLOWED_USERS \
+              -e HERMES_MODEL -e HERMES_PROVIDER -e HERMES_BASE_URL -e HERMES_MSG \
+              ghcr.io/$GHCR_USER/hermes-gateway:latest
 
 workflows:
   version: 2
